@@ -1,0 +1,7 @@
+- {id: R1, name: Very long DNS query, mitre: T1071.004, log: dns, field: query, op: longer, value: 50, show: query}
+- {id: R2, name: Executable download, mitre: T1105, log: files, field: mime_type, op: in, value: [application/x-dosexec, application/x-executable], show: mime_type}
+- {id: R3, name: Unusual destination port, mitre: T1571, log: conn, field: id.resp_p, op: in, value: [4444, 1337, 31337, 6667]}
+- {id: R4, name: Large outbound transfer, mitre: T1048, log: conn, field: orig_bytes, op: gt, value: 10000000, show: orig_bytes}
+- {id: R5, name: Many ports probed, mitre: T1046, log: conn, distinct: id.resp_p, min: 15}
+- {id: R6, name: HTTP to a raw IP, mitre: T1071.001, log: http, field: host, op: is_ip, value: true, show: host}
+- {id: R7, name: Self-signed TLS certificate, mitre: T1573, log: ssl, field: validation_status, op: contains, value: [self signed, self-signed], show: server_name}
